@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS B2+ Collocation Drilling · Archaeology & Solar System</title>
+<style>
+:root{
+  --paper:#f5f0e6; --panel:#fffdf8; --ink:#24303a; --navy:#17354c; --red:#8b312e;
+  --line:#d7cdbc; --soft:#eee7da; --muted:#6d747a; --ok:#2f6749; --bad:#8b3c35;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+button,input,select{font:inherit}
+button{touch-action:manipulation}
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(245,240,230,.97);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(8px)
+}
+.topbar-inner{
+  max-width:900px;margin:auto;padding:10px 16px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.brand{font:800 13px/1.2 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn,select{
+  border:1px solid var(--line);background:var(--panel);color:var(--navy);
+  padding:9px 11px;border-radius:8px
+}
+.btn{cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:white}
+.btn.danger{color:var(--red)}
+main{max-width:900px;margin:0 auto;padding:24px 16px 70px}
+.navrow{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.mode{
+  border:1px solid var(--line);background:transparent;color:var(--navy);
+  padding:10px 14px;border-radius:999px;cursor:pointer
+}
+.mode.active{background:var(--navy);border-color:var(--navy);color:white}
+.progress-shell{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0 20px}
+.progress-shell>div{height:100%;background:var(--navy);width:0}
+.case{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px;box-shadow:0 5px 16px rgba(50,45,35,.04)
+}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.caseid{font:800 11px Arial,sans-serif;color:var(--red);letter-spacing:.09em;text-transform:uppercase}
+.score{font:700 12px Arial,sans-serif;color:var(--muted)}
+.prompt{margin:22px 0 16px;font-size:clamp(22px,3.6vw,30px);line-height:1.35;color:var(--navy)}
+.blank{
+  display:inline-block;min-width:180px;border-bottom:2px solid var(--navy);padding:0 5px;
+  text-align:center;color:var(--navy);font-weight:700
+}
+.input{
+  width:100%;border:1px solid var(--line);background:white;border-radius:9px;padding:13px 14px;
+  font-size:19px;outline:none
+}
+.input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,53,76,.08)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.feedback{min-height:27px;margin-top:11px;font-weight:700}
+.good{color:var(--ok)} .bad{color:var(--bad)}
+.hidden{display:none!important}
+.hintbox{
+  margin-top:15px;padding:13px 14px;background:#f2f4f4;border-left:3px solid var(--navy);
+  border-radius:0 8px 8px 0
+}
+.small{font:12px Arial,sans-serif;color:var(--muted)}
+.answercard{
+  margin-top:17px;padding-top:15px;border-top:1px solid var(--line)
+}
+.answerphrase{font-size:24px;color:var(--navy);font-weight:700;cursor:pointer}
+.ipa{font:15px Arial,sans-serif;color:#4d5962;margin-top:2px}
+.vi{margin-top:7px;color:#514b42}
+.definition{margin-top:10px;color:#3d474f}
+.dropzone{
+  min-height:92px;border:1px dashed #9aa2a8;background:#fff;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;padding:12px;margin:16px 0;
+  transition:.15s
+}
+.dropzone.dragover{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,53,76,.08)}
+.drop-placeholder{font:13px Arial,sans-serif;color:var(--muted);text-align:center}
+.choicebank{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{
+  border:1px solid var(--line);background:white;border-radius:9px;padding:11px 12px;
+  cursor:grab;text-align:left;color:var(--ink);user-select:none
+}
+.choice:active{cursor:grabbing}
+.choice.used{display:none}
+.placed{
+  border:1px solid var(--navy);background:var(--soft);color:var(--navy);
+  border-radius:9px;padding:11px 13px;font-weight:700;cursor:pointer
+}
+.note{
+  margin-top:10px;font:12px Arial,sans-serif;color:var(--muted)
+}
+@media(max-width:650px){
+  .choicebank{grid-template-columns:1fr}
+  .case{padding:17px}
+  .prompt{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">IELTS B2+ · Collocation Drill</div>
+    <div class="controls">
+      <select id="topic">
+        <option value="Mixed">Mixed</option>
+        <option value="Archaeology">Archaeology</option>
+        <option value="Solar System">Solar System</option>
+      </select>
+      <button class="btn danger" id="reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="navrow">
+    <button class="mode active" data-mode="gap">01 · Filling Gaps</button>
+    <button class="mode" data-mode="drag">02 · Drag & Drop</button>
+  </div>
+
+  <div class="progress-shell"><div id="progress"></div></div>
+
+  <section class="case">
+    <div class="casehead">
+      <div class="caseid" id="caseId"></div>
+      <div class="score" id="score"></div>
+    </div>
+
+    <div id="gapMode">
+      <div class="small">Complete the sentence with the exact collocation.</div>
+      <div class="prompt" id="gapSentence"></div>
+      <input class="input" id="gapInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type the missing collocation...">
+      <div class="actions">
+        <button class="btn primary" id="gapCheck">Check</button>
+        <button class="btn" id="gapHint">Hint</button>
+        <button class="btn" id="gapReveal">Reveal</button>
+        <button class="btn" id="nextGap">Next</button>
+      </div>
+      <div class="feedback" id="gapFeedback"></div>
+      <div class="hintbox hidden" id="gapHintBox"></div>
+      <div class="answercard hidden" id="gapAnswer"></div>
+    </div>
+
+    <div id="dragMode" class="hidden">
+      <div class="small">Drag one collocation into the gap. Distractors are intentionally similar.</div>
+      <div class="prompt" id="dragSentence"></div>
+      <div class="dropzone" id="dropzone"><div class="drop-placeholder">Drop one option here</div></div>
+      <div class="choicebank" id="choiceBank"></div>
+      <div class="actions">
+        <button class="btn primary" id="dragCheck">Check</button>
+        <button class="btn" id="dragClear">Clear</button>
+        <button class="btn" id="dragHint">Hint</button>
+        <button class="btn" id="nextDrag">Next</button>
+      </div>
+      <div class="feedback" id="dragFeedback"></div>
+      <div class="hintbox hidden" id="dragHintBox"></div>
+      <div class="answercard hidden" id="dragAnswer"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = [{"id": "A01", "topic": "Archaeology", "phrase": "archaeological excavation", "ipa": "/ˌɑːkiəˈlɒdʒɪkəl ˌekskəˈveɪʃən/", "vi": "khai quật khảo cổ", "level": "C1", "example": "I was fascinated by the archaeological excavation because it revealed how ordinary people lived thousands of years ago.", "definition": "the systematic digging and recording of a site in order to uncover and study evidence from the past"}, {"id": "A02", "topic": "Archaeology", "phrase": "unearth ancient artefacts", "ipa": "/ʌnˈɜːθ ˈeɪnʃənt ˈɑːtɪfækts/", "vi": "khai quật / phát hiện các hiện vật cổ", "level": "C1", "example": "The team managed to unearth ancient artefacts that had remained buried for centuries.", "definition": "to discover and remove old human-made objects that have been buried underground"}, {"id": "A03", "topic": "Archaeology", "phrase": "stratigraphic layer", "ipa": "/ˌstrætɪˈɡræfɪk ˈleɪə/", "vi": "tầng địa tầng khảo cổ", "level": "C2", "example": "Each stratigraphic layer can provide clues about a different phase of human activity.", "definition": "a distinct layer of soil or deposit that represents a particular period or phase of activity"}, {"id": "A04", "topic": "Archaeology", "phrase": "radiocarbon dating", "ipa": "/ˌreɪdiəʊˈkɑːbən ˈdeɪtɪŋ/", "vi": "phương pháp định tuổi bằng carbon phóng xạ", "level": "C1", "example": "Radiocarbon dating allowed researchers to estimate when the settlement was occupied.", "definition": "a scientific method used to estimate the age of once-living material by measuring radioactive carbon"}, {"id": "A05", "topic": "Archaeology", "phrase": "establish a chronology", "ipa": "/ɪˈstæblɪʃ ə krəˈnɒlədʒi/", "vi": "thiết lập niên đại / trình tự thời gian", "level": "C1", "example": "By comparing several layers, archaeologists were able to establish a chronology for the site.", "definition": "to determine the sequence and approximate dates of events, layers or objects"}, {"id": "A06", "topic": "Archaeology", "phrase": "burial site", "ipa": "/ˈberiəl saɪt/", "vi": "khu chôn cất", "level": "C1", "example": "The discovery of a burial site offered valuable evidence about beliefs surrounding death.", "definition": "a place where one or more people were deliberately buried, often together with associated objects"}, {"id": "A07", "topic": "Archaeology", "phrase": "excavation trench", "ipa": "/ˌekskəˈveɪʃən trentʃ/", "vi": "hố / rãnh khai quật", "level": "C1", "example": "The excavation trench exposed the foundations of a much older structure.", "definition": "a carefully dug section of an archaeological site used to expose and record buried remains"}, {"id": "A08", "topic": "Archaeology", "phrase": "material remains", "ipa": "/məˈtɪəriəl rɪˈmeɪnz/", "vi": "dấu tích vật chất còn lại", "level": "C2", "example": "Material remains can tell us things that written records simply fail to capture.", "definition": "physical evidence left by past societies, such as buildings, tools, bones, pottery or waste"}, {"id": "A09", "topic": "Archaeology", "phrase": "reconstruct past societies", "ipa": "/ˌriːkənˈstrʌkt pɑːst səˈsaɪətiz/", "vi": "tái dựng các xã hội trong quá khứ", "level": "C1", "example": "Archaeology helps us reconstruct past societies from fragmentary evidence.", "definition": "to build an evidence-based picture of how people in earlier communities lived and organised themselves"}, {"id": "A10", "topic": "Archaeology", "phrase": "preserve fragile artefacts", "ipa": "/prɪˈzɜːv ˈfrædʒaɪl ˈɑːtɪfækts/", "vi": "bảo tồn các hiện vật dễ hư hỏng", "level": "C1", "example": "Special humidity controls are needed to preserve fragile artefacts after excavation.", "definition": "to protect delicate historical objects from decay, damage or environmental deterioration"}, {"id": "A11", "topic": "Archaeology", "phrase": "archaeological record", "ipa": "/ˌɑːkiəˈlɒdʒɪkəl ˈrekɔːd/", "vi": "hồ sơ / bằng chứng khảo cổ tích lũy", "level": "C2", "example": "A single discovery can alter how we interpret the archaeological record.", "definition": "the total body of physical evidence and documented information relating to past human activity"}, {"id": "A12", "topic": "Archaeology", "phrase": "ancient settlement", "ipa": "/ˈeɪnʃənt ˈsetlmənt/", "vi": "khu định cư cổ", "level": "C1", "example": "The ancient settlement appears to have been built near a reliable water source.", "definition": "a place where a community lived in the distant past, often identified through structural and material evidence"}, {"id": "A13", "topic": "Archaeology", "phrase": "ritual significance", "ipa": "/ˈrɪtʃuəl sɪɡˈnɪfɪkəns/", "vi": "ý nghĩa nghi lễ", "level": "C2", "example": "The arrangement of the objects suggests that the chamber had ritual significance.", "definition": "special meaning connected with religious, ceremonial or symbolic practices"}, {"id": "A14", "topic": "Archaeology", "phrase": "decipher inscriptions", "ipa": "/dɪˈsaɪfə ɪnˈskrɪpʃənz/", "vi": "giải mã chữ khắc", "level": "C1", "example": "Experts spent years trying to decipher inscriptions carved into the stone.", "definition": "to work out the meaning of writing or symbols carved, painted or written on an ancient object or surface"}, {"id": "A15", "topic": "Archaeology", "phrase": "skeletal remains", "ipa": "/ˈskelɪtl rɪˈmeɪnz/", "vi": "hài cốt", "level": "C1", "example": "Skeletal remains can reveal information about diet, disease and physical labour.", "definition": "human or animal bones that survive after the soft tissues have decomposed"}, {"id": "A16", "topic": "Archaeology", "phrase": "grave goods", "ipa": "/ɡreɪv ɡʊdz/", "vi": "đồ tùy táng", "level": "C2", "example": "The grave goods indicate that the person may have enjoyed a high social status.", "definition": "objects deliberately placed with a dead person in a burial, often reflecting status, belief or identity"}, {"id": "A17", "topic": "Archaeology", "phrase": "pottery shards", "ipa": "/ˈpɒtəri ʃɑːdz/", "vi": "mảnh gốm vỡ", "level": "C1", "example": "Even small pottery shards can help archaeologists identify trade links and daily habits.", "definition": "broken fragments of ceramic vessels that can provide evidence about dating, trade and everyday life"}, {"id": "A18", "topic": "Archaeology", "phrase": "conservation techniques", "ipa": "/ˌkɒnsəˈveɪʃən tekˈniːks/", "vi": "kỹ thuật bảo tồn", "level": "C1", "example": "Modern conservation techniques can slow down the deterioration of delicate objects.", "definition": "specialised methods used to stabilise, protect and preserve archaeological objects or structures"}, {"id": "A19", "topic": "Archaeology", "phrase": "looting of antiquities", "ipa": "/ˈluːtɪŋ əv ænˈtɪkwətiz/", "vi": "nạn cướp bóc cổ vật", "level": "C2", "example": "The looting of antiquities destroys the context that makes archaeological evidence meaningful.", "definition": "the illegal removal and theft of ancient objects, usually without proper archaeological recording"}, {"id": "A20", "topic": "Archaeology", "phrase": "provenance of artefacts", "ipa": "/ˈprɒvənəns əv ˈɑːtɪfækts/", "vi": "nguồn gốc, lịch sử sở hữu của hiện vật", "level": "C2", "example": "Museums increasingly investigate the provenance of artefacts before acquiring them.", "definition": "the documented origin, ownership history and archaeological context of historical objects"}, {"id": "A21", "topic": "Archaeology", "phrase": "field survey", "ipa": "/fiːld ˈsɜːveɪ/", "vi": "khảo sát thực địa", "level": "C1", "example": "A field survey is often carried out before any large-scale excavation begins.", "definition": "the systematic examination of a landscape to locate, map and record archaeological evidence"}, {"id": "A22", "topic": "Archaeology", "phrase": "remote sensing", "ipa": "/rɪˈməʊt ˈsensɪŋ/", "vi": "viễn thám", "level": "C2", "example": "Remote sensing enables researchers to detect buried features without disturbing the ground.", "definition": "the collection of information about buried or distant features without direct physical excavation"}, {"id": "A23", "topic": "Archaeology", "phrase": "ground-penetrating radar", "ipa": "/ˌɡraʊnd ˈpenɪtreɪtɪŋ ˈreɪdɑː/", "vi": "radar xuyên đất", "level": "C2", "example": "Ground-penetrating radar can reveal walls and chambers hidden beneath the surface.", "definition": "a non-invasive technology that sends radar signals into the ground to detect buried structures or changes in soil"}, {"id": "A24", "topic": "Archaeology", "phrase": "contextual evidence", "ipa": "/kənˈtekstʃuəl ˈevɪdəns/", "vi": "bằng chứng theo ngữ cảnh", "level": "C2", "example": "Without contextual evidence, an artefact can easily be misinterpreted.", "definition": "information about where an object was found and what was found around it, used to interpret its meaning"}, {"id": "A25", "topic": "Archaeology", "phrase": "preservation in situ", "ipa": "/ˌprezəˈveɪʃən ɪn ˈsɪtjuː/", "vi": "bảo tồn nguyên trạng tại chỗ", "level": "C2", "example": "For some remains, preservation in situ is safer than removing them from the site.", "definition": "the protection of archaeological remains in their original location rather than removing them"}, {"id": "A26", "topic": "Archaeology", "phrase": "evidence of human occupation", "ipa": "/ˈevɪdəns əv ˈhjuːmən ˌɒkjʊˈpeɪʃən/", "vi": "bằng chứng về sự cư trú của con người", "level": "C1", "example": "Charcoal, tools and food waste may provide evidence of human occupation.", "definition": "physical signs showing that people lived in or used a place at some point in the past"}, {"id": "A27", "topic": "Archaeology", "phrase": "heritage preservation", "ipa": "/ˈherɪtɪdʒ ˌprezəˈveɪʃən/", "vi": "bảo tồn di sản", "level": "C1", "example": "Tourism can support heritage preservation if visitor numbers are carefully managed.", "definition": "the protection and responsible management of culturally or historically important places and objects"}, {"id": "A28", "topic": "Archaeology", "phrase": "cultural continuity", "ipa": "/ˈkʌltʃərəl ˌkɒntɪˈnjuːəti/", "vi": "tính liên tục văn hóa", "level": "C2", "example": "Similar symbols across different periods may point to a degree of cultural continuity.", "definition": "the persistence of cultural practices, symbols, traditions or identities across different periods"}, {"id": "A29", "topic": "Archaeology", "phrase": "interpret the archaeological context", "ipa": "/ɪnˈtɜːprɪt ði ˌɑːkiəˈlɒdʒɪkəl ˈkɒntekst/", "vi": "diễn giải bối cảnh khảo cổ", "level": "C2", "example": "Researchers must interpret the archaeological context rather than focus on spectacular objects alone.", "definition": "to explain the meaning of finds by considering their location, associations, layers and wider site evidence"}, {"id": "A30", "topic": "Archaeology", "phrase": "shed light on the past", "ipa": "/ʃed laɪt ɒn ðə pɑːst/", "vi": "làm sáng tỏ quá khứ", "level": "C1", "example": "What appeals to me most is that archaeology can shed light on the past in a very tangible way.", "definition": "to provide new information that makes an aspect of history easier to understand"}, {"id": "S01", "topic": "Solar System", "phrase": "celestial body", "ipa": "/səˈlestiəl ˈbɒdi/", "vi": "thiên thể", "level": "C1", "example": "A planet is only one type of celestial body in an incredibly diverse universe.", "definition": "a natural object in space, such as a planet, moon, star, asteroid or comet"}, {"id": "S02", "topic": "Solar System", "phrase": "gravitational pull", "ipa": "/ˌɡrævɪˈteɪʃənəl pʊl/", "vi": "lực hấp dẫn", "level": "C1", "example": "The Moon's gravitational pull has a noticeable effect on tides on Earth.", "definition": "the attractive force produced by an object with mass, drawing other objects towards it"}, {"id": "S03", "topic": "Solar System", "phrase": "orbital trajectory", "ipa": "/ˈɔːbɪtl trəˈdʒektəri/", "vi": "quỹ đạo chuyển động", "level": "C2", "example": "Scientists calculate an object's orbital trajectory before sending a spacecraft near it.", "definition": "the path followed by an object as it moves around another body under the influence of gravity"}, {"id": "S04", "topic": "Solar System", "phrase": "planetary system", "ipa": "/ˈplænɪtəri ˈsɪstəm/", "vi": "hệ hành tinh", "level": "C1", "example": "Our solar system is one planetary system among countless others in the galaxy.", "definition": "a star and the planets, moons and other objects that are gravitationally associated with it"}, {"id": "S05", "topic": "Solar System", "phrase": "cosmic radiation", "ipa": "/ˈkɒzmɪk ˌreɪdiˈeɪʃən/", "vi": "bức xạ vũ trụ", "level": "C2", "example": "Cosmic radiation is one of the major challenges facing long-duration space travel.", "definition": "high-energy particles and electromagnetic radiation that originate in space"}, {"id": "S06", "topic": "Solar System", "phrase": "stellar evolution", "ipa": "/ˈstelə ˌiːvəˈluːʃən/", "vi": "sự tiến hóa của sao", "level": "C2", "example": "Learning about stellar evolution made me realise that stars have life cycles of their own.", "definition": "the sequence of changes a star undergoes from its formation to the final stages of its existence"}, {"id": "S07", "topic": "Solar System", "phrase": "supernova explosion", "ipa": "/ˌsuːpəˈnəʊvə ɪkˈspləʊʒən/", "vi": "vụ nổ siêu tân tinh", "level": "C1", "example": "A supernova explosion can scatter heavy elements across enormous distances.", "definition": "an extremely powerful stellar explosion that occurs when certain stars reach the end of their life cycle"}, {"id": "S08", "topic": "Solar System", "phrase": "planetary atmosphere", "ipa": "/ˈplænɪtəri ˈætməsfɪə/", "vi": "khí quyển hành tinh", "level": "C1", "example": "A planetary atmosphere can determine whether surface conditions are extremely hot, cold or potentially stable.", "definition": "the layer or layers of gas surrounding a planet and held there by gravity"}, {"id": "S09", "topic": "Solar System", "phrase": "habitable zone", "ipa": "/ˈhæbɪtəbl zəʊn/", "vi": "vùng có khả năng tồn tại sự sống", "level": "C1", "example": "Astronomers are particularly interested in planets that orbit within a star's habitable zone.", "definition": "the region around a star where conditions may allow liquid water to exist on a planet's surface"}, {"id": "S10", "topic": "Solar System", "phrase": "extraterrestrial life", "ipa": "/ˌekstrətəˈrestriəl laɪf/", "vi": "sự sống ngoài Trái Đất", "level": "C1", "example": "The possibility of extraterrestrial life is one reason I find astronomy so compelling.", "definition": "life that exists or may exist somewhere beyond Earth"}, {"id": "S11", "topic": "Solar System", "phrase": "launch a space probe", "ipa": "/lɔːntʃ ə speɪs prəʊb/", "vi": "phóng tàu thăm dò không gian", "level": "C1", "example": "Scientists may launch a space probe to collect data from places humans cannot yet reach.", "definition": "to send an unmanned scientific spacecraft into space to investigate a target or environment"}, {"id": "S12", "topic": "Solar System", "phrase": "enter low-Earth orbit", "ipa": "/ˈentə ləʊ ɜːθ ˈɔːbɪt/", "vi": "đi vào quỹ đạo Trái Đất tầm thấp", "level": "C1", "example": "Many satellites enter low-Earth orbit because it is useful for observation and communication.", "definition": "to move into an orbit relatively close to Earth, commonly used by satellites and crewed spacecraft"}, {"id": "S13", "topic": "Solar System", "phrase": "deep-space mission", "ipa": "/ˌdiːp ˈspeɪs ˈmɪʃən/", "vi": "sứ mệnh không gian sâu", "level": "C1", "example": "A deep-space mission can take years and requires extremely reliable technology.", "definition": "a scientific or exploratory space mission that travels well beyond Earth's immediate orbital environment"}, {"id": "S14", "topic": "Solar System", "phrase": "solar flare", "ipa": "/ˈsəʊlə fleə/", "vi": "bùng phát Mặt Trời", "level": "C1", "example": "A powerful solar flare can disrupt radio communication and satellite systems.", "definition": "a sudden and intense release of energy and radiation from the Sun's atmosphere"}, {"id": "S15", "topic": "Solar System", "phrase": "geomagnetic storm", "ipa": "/ˌdʒiːəʊmæɡˈnetɪk stɔːm/", "vi": "bão địa từ", "level": "C2", "example": "A geomagnetic storm can produce spectacular auroras while also affecting technological infrastructure.", "definition": "a major disturbance of Earth's magnetic field caused by activity from the Sun"}, {"id": "S16", "topic": "Solar System", "phrase": "asteroid belt", "ipa": "/ˈæstərɔɪd belt/", "vi": "vành đai tiểu hành tinh", "level": "C1", "example": "The asteroid belt lies between Mars and Jupiter and contains a huge number of rocky objects.", "definition": "the region between Mars and Jupiter where a large concentration of asteroids orbit the Sun"}, {"id": "S17", "topic": "Solar System", "phrase": "dwarf planet", "ipa": "/dwɔːf ˈplænɪt/", "vi": "hành tinh lùn", "level": "C1", "example": "Pluto is classified as a dwarf planet rather than one of the eight major planets.", "definition": "a nearly round body orbiting the Sun that has not cleared other objects from its orbital neighbourhood"}, {"id": "S18", "topic": "Solar System", "phrase": "terrestrial planet", "ipa": "/təˈrestriəl ˈplænɪt/", "vi": "hành tinh đất đá", "level": "C2", "example": "Earth is a terrestrial planet with a solid surface rather than a thick gaseous exterior.", "definition": "a relatively dense, rocky planet with a solid surface, such as Earth or Mars"}, {"id": "S19", "topic": "Solar System", "phrase": "gas giant", "ipa": "/ɡæs ˈdʒaɪənt/", "vi": "hành tinh khí khổng lồ", "level": "C1", "example": "Jupiter is a gas giant whose immense size has fascinated me since childhood.", "definition": "a very large planet composed mainly of hydrogen and helium, without a clearly defined solid surface"}, {"id": "S20", "topic": "Solar System", "phrase": "ice giant", "ipa": "/aɪs ˈdʒaɪənt/", "vi": "hành tinh băng khổng lồ", "level": "C1", "example": "Uranus and Neptune are often described as ice giants because of their composition.", "definition": "a large planet containing substantial amounts of heavier volatile substances such as water, ammonia and methane"}, {"id": "S21", "topic": "Solar System", "phrase": "detect an exoplanet", "ipa": "/dɪˈtekt ən ˈeksəʊplænɪt/", "vi": "phát hiện ngoại hành tinh", "level": "C1", "example": "Astronomers can detect an exoplanet by measuring tiny changes in a star's light.", "definition": "to identify a planet orbiting a star outside our solar system using observational evidence"}, {"id": "S22", "topic": "Solar System", "phrase": "spectroscopic analysis", "ipa": "/ˌspektrəˈskɒpɪk əˈnæləsɪs/", "vi": "phân tích quang phổ", "level": "C2", "example": "Spectroscopic analysis can reveal what gases are present in a distant atmosphere.", "definition": "the study of light split into its component wavelengths in order to determine the properties or composition of an object"}, {"id": "S23", "topic": "Solar System", "phrase": "atmospheric composition", "ipa": "/ˌætməsˈferɪk ˌkɒmpəˈzɪʃən/", "vi": "thành phần khí quyển", "level": "C2", "example": "The atmospheric composition of a planet provides clues about its physical conditions.", "definition": "the mixture and relative amounts of gases that make up a planet's atmosphere"}, {"id": "S24", "topic": "Solar System", "phrase": "gravitational interaction", "ipa": "/ˌɡrævɪˈteɪʃənəl ˌɪntərˈækʃən/", "vi": "tương tác hấp dẫn", "level": "C2", "example": "The gravitational interaction between planets can gradually alter their orbits.", "definition": "the mutual influence that objects with mass exert on one another through gravity"}, {"id": "S25", "topic": "Solar System", "phrase": "axial tilt", "ipa": "/ˈæksiəl tɪlt/", "vi": "độ nghiêng trục", "level": "C2", "example": "Earth's axial tilt is the main reason we experience seasonal changes.", "definition": "the angle between a planet's rotational axis and the perpendicular to its orbital plane"}, {"id": "S26", "topic": "Solar System", "phrase": "lunar eclipse", "ipa": "/ˈluːnə ɪˈklɪps/", "vi": "nguyệt thực", "level": "C1", "example": "A lunar eclipse occurs when Earth moves between the Sun and the Moon.", "definition": "an event in which Earth moves between the Sun and the Moon, causing Earth's shadow to fall on the Moon"}, {"id": "S27", "topic": "Solar System", "phrase": "solar eclipse", "ipa": "/ˈsəʊlə ɪˈklɪps/", "vi": "nhật thực", "level": "C1", "example": "I remember watching footage of a solar eclipse and being struck by how dramatic it looked.", "definition": "an event in which the Moon passes between Earth and the Sun and blocks all or part of the Sun from view"}, {"id": "S28", "topic": "Solar System", "phrase": "meteor shower", "ipa": "/ˈmiːtiə ˈʃaʊə/", "vi": "mưa sao băng", "level": "C1", "example": "Seeing a meteor shower would be an unforgettable experience because it makes space feel almost tangible.", "definition": "an event in which many meteors appear to enter Earth's atmosphere from a similar direction in the sky"}, {"id": "S29", "topic": "Solar System", "phrase": "interplanetary space", "ipa": "/ˌɪntəˈplænɪtəri speɪs/", "vi": "không gian liên hành tinh", "level": "C2", "example": "Interplanetary space is far from empty; it contains dust, charged particles and magnetic fields.", "definition": "the region of space within a planetary system that lies between planets and other major bodies"}, {"id": "S30", "topic": "Solar System", "phrase": "vastness of the universe", "ipa": "/ˈvɑːstnəs əv ðə ˈjuːnɪvɜːs/", "vi": "sự bao la của vũ trụ", "level": "C1", "example": "What fascinates me most is the vastness of the universe and how little we still know about it.", "definition": "the immense scale and extent of the universe, far beyond ordinary human experience"}];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const norm = s => (s||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9\s-]/g,"").replace(/\s+/g," ").trim();
+const shuffle = a => [...a].sort(()=>Math.random()-.5);
+const randomFrom = a => a[Math.floor(Math.random()*a.length)];
+
+let state = {
+  mode:"gap",
+  current:null,
+  dragPlaced:null,
+  done:new Set(JSON.parse(localStorage.getItem("b2_drill_done")||"[]")),
+  correct:Number(localStorage.getItem("b2_drill_correct")||0),
+  attempts:Number(localStorage.getItem("b2_drill_attempts")||0)
+};
+
+function pool(){
+  const t=$("#topic").value;
+  return t==="Mixed" ? DATA : DATA.filter(x=>x.topic===t);
+}
+function sentenceWithBlank(x){
+  const escaped=x.phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const re=new RegExp(escaped,"i");
+  if(re.test(x.example)) return x.example.replace(re,'<span class="blank">__________</span>');
+  return `Use the exact collocation meaning <em>“${x.definition}”</em>: <span class="blank">__________</span>.`;
+}
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB"; u.rate=.92;
+  speechSynthesis.speak(u);
+}
+function save(){
+  localStorage.setItem("b2_drill_done",JSON.stringify([...state.done]));
+  localStorage.setItem("b2_drill_correct",String(state.correct));
+  localStorage.setItem("b2_drill_attempts",String(state.attempts));
+  updateStats();
+}
+function updateStats(){
+  $("#score").textContent=`Completed ${state.done.size}/${DATA.length} · Correct ${state.correct}/${state.attempts}`;
+  $("#progress").style.width=(state.done.size/DATA.length*100)+"%";
+}
+function answerHTML(x){
+  return `
+    <div class="answerphrase" title="Click to hear vocabulary">${x.phrase}</div>
+    <div class="ipa">${x.ipa}</div>
+    <div class="vi">🇻🇳 ${x.vi}</div>
+    <div class="definition">${x.definition}</div>
+  `;
+}
+function setCurrent(x){
+  state.current=x;
+  $("#caseId").textContent=`${x.id} · ${x.topic} · ${x.level}`;
+}
+function getNext(){
+  const p=pool();
+  const unfinished=p.filter(x=>!state.done.has(x.id));
+  return randomFrom(unfinished.length?unfinished:p);
+}
+
+function newGap(){
+  const x=getNext(); setCurrent(x);
+  $("#gapSentence").innerHTML=sentenceWithBlank(x);
+  $("#gapInput").value="";
+  $("#gapFeedback").textContent=""; $("#gapFeedback").className="feedback";
+  $("#gapHintBox").classList.add("hidden");
+  $("#gapAnswer").classList.add("hidden");
+  $("#gapAnswer").innerHTML=answerHTML(x);
+  $("#gapInput").focus();
+}
+function checkGap(){
+  const val=$("#gapInput").value;
+  if(!val.trim()) return;
+  state.attempts++;
+  const ok=norm(val)===norm(state.current.phrase);
+  $("#gapFeedback").className="feedback "+(ok?"good":"bad");
+  if(ok){
+    state.correct++; state.done.add(state.current.id);
+    $("#gapFeedback").textContent="Correct.";
+    $("#gapAnswer").classList.remove("hidden");
+    speak(state.current.phrase);
+  } else {
+    $("#gapFeedback").textContent="Try again. The answer is not shown.";
+  }
+  save();
+}
+$("#gapCheck").onclick=checkGap;
+$("#gapInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkGap()});
+$("#gapHint").onclick=()=>{
+  const x=state.current;
+  const first=x.phrase.split(" ")[0];
+  $("#gapHintBox").innerHTML=`<b>English clue:</b> ${x.definition}<br><span class="small">First word: ${first[0].toUpperCase()}${"•".repeat(Math.max(0,first.length-1))}</span>`;
+  $("#gapHintBox").classList.toggle("hidden");
+};
+$("#gapReveal").onclick=()=>{
+  $("#gapAnswer").classList.remove("hidden");
+  $("#gapFeedback").className="feedback";
+  $("#gapFeedback").textContent="Revealed. Say the collocation once, then continue.";
+};
+$("#nextGap").onclick=newGap;
+
+function dragChoices(target){
+  const same=DATA.filter(x=>x.topic===target.topic && x.id!==target.id);
+  let distractors=shuffle(same).slice(0,5);
+  return shuffle([target,...distractors]);
+}
+function newDrag(){
+  const x=getNext(); setCurrent(x);
+  state.dragPlaced=null;
+  $("#dragSentence").innerHTML=sentenceWithBlank(x);
+  $("#dragFeedback").textContent=""; $("#dragFeedback").className="feedback";
+  $("#dragHintBox").classList.add("hidden");
+  $("#dragAnswer").classList.add("hidden");
+  $("#dragAnswer").innerHTML=answerHTML(x);
+  const choices=dragChoices(x);
+  $("#choiceBank").innerHTML=choices.map(c=>`<div class="choice" draggable="true" data-id="${c.id}">${c.phrase}</div>`).join("");
+  renderDrop();
+  bindDrag();
+}
+function renderDrop(){
+  const z=$("#dropzone");
+  if(!state.dragPlaced){
+    z.innerHTML='<div class="drop-placeholder">Drop one option here</div>';
+  }else{
+    const x=DATA.find(d=>d.id===state.dragPlaced);
+    z.innerHTML=`<div class="placed" title="Click to remove">${x.phrase}</div>`;
+  }
+  $$(".choice").forEach(el=>el.classList.toggle("used",el.dataset.id===state.dragPlaced));
+}
+function bindDrag(){
+  $$(".choice").forEach(el=>{
+    el.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",el.dataset.id));
+    el.addEventListener("click",()=>{state.dragPlaced=el.dataset.id;renderDrop()});
+  });
+}
+$("#dropzone").addEventListener("dragover",e=>{e.preventDefault();$("#dropzone").classList.add("dragover")});
+$("#dropzone").addEventListener("dragleave",()=>$("#dropzone").classList.remove("dragover"));
+$("#dropzone").addEventListener("drop",e=>{
+  e.preventDefault(); $("#dropzone").classList.remove("dragover");
+  const id=e.dataTransfer.getData("text/plain");
+  if(id){state.dragPlaced=id;renderDrop();}
+});
+$("#dropzone").addEventListener("click",e=>{
+  if(e.target.closest(".placed")){state.dragPlaced=null;renderDrop();}
+});
+$("#dragClear").onclick=()=>{state.dragPlaced=null;renderDrop();$("#dragFeedback").textContent=""};
+$("#dragCheck").onclick=()=>{
+  if(!state.dragPlaced) return;
+  state.attempts++;
+  const ok=state.dragPlaced===state.current.id;
+  $("#dragFeedback").className="feedback "+(ok?"good":"bad");
+  if(ok){
+    state.correct++; state.done.add(state.current.id);
+    $("#dragFeedback").textContent="Correct.";
+    $("#dragAnswer").classList.remove("hidden");
+    speak(state.current.phrase);
+  } else {
+    $("#dragFeedback").textContent="Try another option. No distractor is marked.";
+  }
+  save();
+};
+$("#dragHint").onclick=()=>{
+  $("#dragHintBox").innerHTML=`<b>English clue:</b> ${state.current.definition}`;
+  $("#dragHintBox").classList.toggle("hidden");
+};
+$("#nextDrag").onclick=newDrag;
+
+function switchMode(mode){
+  state.mode=mode;
+  $$(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+  $("#gapMode").classList.toggle("hidden",mode!=="gap");
+  $("#dragMode").classList.toggle("hidden",mode!=="drag");
+  if(mode==="gap") newGap(); else newDrag();
+}
+$$(".mode").forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+$("#topic").onchange=()=>switchMode(state.mode);
+$("#reset").onclick=()=>{
+  if(confirm("Reset all drilling progress?")){
+    state.done.clear();state.correct=0;state.attempts=0;save();switchMode(state.mode);
+  }
+};
+document.addEventListener("click",e=>{
+  const a=e.target.closest(".answerphrase");
+  if(a) speak(state.current.phrase);
+});
+
+updateStats();
+newGap();
+</script>
+</body>
+</html>
